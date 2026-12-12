@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>AutoMax: Automation Plan</title>
+<meta name="claude:search" content="An automation plan for an online tutoring business for Classes 8, 9 and 10. It maps the student journey from sign-up to renewal, lists what to automate (enrolment, class reminders, notes, doubts, parent reports, fee renewals), suggests low-cost tools, and gives a four-phase rollout. Dark purple design.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  color-scheme: dark;
+  --bg:#12062b; --bg2:#1c0a40; --panel:rgba(255,255,255,.06); --line:rgba(190,150,255,.22);
+  --text:#f4eeff; --muted:#b9a8dd; --accent:#8b3dff; --pink:#e879f9; --soft:#f3d9ff;
+  box-sizing:border-box;
+  padding-top:env(safe-area-inset-top,0px); padding-bottom:env(safe-area-inset-bottom,0px);
+}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*,*::before,*::after{box-sizing:inherit}
+body{margin:0;font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--text);line-height:1.6;
+  background:radial-gradient(1200px 600px at 85% -10%,#4a1f80 0%,transparent 60%),linear-gradient(180deg,var(--bg2),var(--bg) 40%,#0c031c);
+  background-attachment:fixed}
+.wrap{max-width:1040px;margin:0 auto;padding:48px 20px 72px}
+h1{font-size:clamp(2.4rem,7vw,4.6rem);line-height:1;letter-spacing:-.04em;font-weight:800;margin:20px 0 18px}
+h1 span{background:linear-gradient(90deg,var(--accent),var(--pink),var(--soft));-webkit-background-clip:text;background-clip:text;color:transparent}
+h2{font-size:1.6rem;letter-spacing:-.02em;margin:56px 0 6px;font-weight:800}
+.lead{color:var(--muted);max-width:60ch;font-size:1.1rem;margin:0}
+.sub{color:var(--muted);margin:0 0 20px;max-width:62ch}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:32px}
+.stat{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:16px;text-align:center}
+.stat b{display:block;font-size:1.7rem;font-weight:800}
+.stat small{color:var(--muted)}
+.journey{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,1fr);gap:12px;counter-reset:s}
+.journey li{counter-increment:s;background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:16px}
+.journey li::before{content:counter(s);display:inline-grid;place-items:center;width:28px;height:28px;border-radius:50%;background:linear-gradient(135deg,var(--accent),var(--pink));font-weight:800;font-size:.85rem;margin-bottom:8px}
+.journey strong{display:block}
+.journey span{color:var(--muted);font-size:.92rem}
+.scroll{overflow-x:auto;border:1px solid var(--line);border-radius:18px;background:var(--panel)}
+table{border-collapse:collapse;width:100%;min-width:720px}
+th,td{text-align:left;padding:14px 16px;vertical-align:top;border-bottom:1px solid var(--line);font-size:.95rem}
+th{color:var(--soft);font-weight:600;background:rgba(139,61,255,.15)}
+tr:last-child td{border-bottom:0}
+td:first-child{font-weight:600;white-space:nowrap}
+.tools{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px}
+.tool{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:16px}
+.tool b{display:block;margin-bottom:2px}
+.tool span{color:var(--muted);font-size:.92rem}
+.phases{display:grid;gap:12px}
+details{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:0 18px}
+summary{cursor:pointer;padding:16px 0;font-weight:600;list-style:none;display:flex;justify-content:space-between;gap:12px}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";color:var(--pink);font-size:1.3rem;line-height:1}
+details[open] summary::after{content:"\2212"}
+summary:focus-visible,a:focus-visible{outline:2px solid var(--pink);outline-offset:3px;border-radius:8px}
+details ul{margin:0 0 16px;padding-left:20px;color:var(--muted)}
+details li{margin:4px 0}
+.brand{display:flex;align-items:center;gap:12px}
+.brand svg{width:48px;height:48px;flex:none;filter:drop-shadow(0 6px 16px rgba(139,61,255,.45))}
+.brand b{font-size:1.5rem;font-weight:800;letter-spacing:-.03em}
+.brand b i{font-style:normal;background:linear-gradient(90deg,var(--accent),var(--pink));-webkit-background-clip:text;background-clip:text;color:transparent}
+.note{margin-top:28px;padding:18px;border-radius:18px;border:1px dashed var(--line);color:var(--muted)}
+@media (max-width:760px){.journey{grid-template-columns:1fr 1fr}.stats{grid-template-columns:1fr}}
+@media (max-width:420px){.journey{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<main class="wrap">
+  <div class="brand" role="img" aria-label="AutoMax logo">
+    <svg viewBox="0 0 48 48" aria-hidden="true"><defs><linearGradient id="lg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#8b3dff"/><stop offset="1" stop-color="#e879f9"/></linearGradient></defs><rect width="48" height="48" rx="14" fill="url(#lg)"/><path d="M13 36 24 12l11 24" fill="none" stroke="#fff" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M18.5 28.5 24 23l5.5 5.5" fill="none" stroke="#fff" stroke-opacity=".75" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    <b>Auto<i>Max</i></b>
+  </div>
+  <h1>Teach more.<br><span>Chase less.</span></h1>
+  <p class="lead">An automation plan for a Class 8, 9 and 10 learning business with recorded lessons, notes and live-class support. Every repeat task below is handled by a tool, so your time goes to teaching.</p>
+  <div class="stats">
+    <div class="stat"><b>7</b><small>areas automated</small></div>
+    <div class="stat"><b>4</b><small>rollout phases</small></div>
+    <div class="stat"><b>₹0 to start</b><small>free tiers first</small></div>
+  </div>
+
+  <h2>The student journey</h2>
+  <p class="sub">Each step runs on its own once it is set up. You step in only for doubts and live teaching.</p>
+  <ol class="journey">
+    <li><strong>Sign up</strong><span>Parent fills one form; details land in a sheet.</span></li>
+    <li><strong>Pay</strong><span>Payment link sent; access opens when paid.</span></li>
+    <li><strong>Welcome</strong><span>WhatsApp message with class link, notes folder and timetable.</span></li>
+    <li><strong>Learn</strong><span>Reminders before every live class; recording and notes sent after.</span></li>
+    <li><strong>Practise</strong><span>Weekly quiz sent; scores saved automatically.</span></li>
+    <li><strong>Get help</strong><span>Doubts collected in one place, sorted by subject.</span></li>
+    <li><strong>Report</strong><span>Monthly progress message goes to parents.</span></li>
+    <li><strong>Renew</strong><span>Fee reminders before the due date.</span></li>
+  </ol>
+
+  <h2>What to automate</h2>
+  <p class="sub">Trigger means what starts it. Action means what happens next.</p>
+  <div class="scroll"><table>
+    <thead><tr><th>Area</th><th>Trigger</th><th>Action</th><th>Time saved</th></tr></thead>
+    <tbody>
+      <tr><td>Enrolment</td><td>Sign-up form submitted</td><td>Add student to sheet, send payment link, tag class and subjects</td><td>Hours per week</td></tr>
+      <tr><td>Payments</td><td>Payment received</td><td>Send receipt, unlock lessons, mark student as active</td><td>Hours per week</td></tr>
+      <tr><td>Class reminders</td><td>24 hours and 1 hour before a class</td><td>WhatsApp message with the class link to students and parents</td><td>Daily</td></tr>
+      <tr><td>Lessons and notes</td><td>Class ends</td><td>Upload recording and notes to the right class folder and send the link</td><td>Daily</td></tr>
+      <tr><td>Doubts</td><td>Student sends a question</td><td>Log it by class and subject, send an acknowledgement, assign to a teacher</td><td>Hours per week</td></tr>
+      <tr><td>Parent reports</td><td>First of every month</td><td>Pull attendance and quiz scores, send a short summary to each parent</td><td>A full day per month</td></tr>
+      <tr><td>Fee renewals</td><td>7 days, 2 days and 0 days before due date</td><td>Send reminder with payment link; alert you if unpaid after the due date</td><td>Hours per month</td></tr>
+    </tbody>
+  </table></div>
+
+  <h2>Tools to use</h2>
+  <p class="sub">Start with free plans. Upgrade only when you feel the limit.</p>
+  <div class="tools">
+    <div class="tool"><b>Google Forms and Sheets</b><span>Sign-ups, attendance, scores, one student database.</span></div>
+    <div class="tool"><b>Razorpay</b><span>Payment links, UPI, receipts and renewal links.</span></div>
+    <div class="tool"><b>WhatsApp Business</b><span>Start with the free app; move to a provider like Interakt or WATI for automatic messages.</span></div>
+    <div class="tool"><b>Google Meet or Zoom</b><span>Live classes, with the recording saved to Drive.</span></div>
+    <div class="tool"><b>Google Drive or YouTube (unlisted)</b><span>Recorded lessons and notes, organised by class and subject.</span></div>
+    <div class="tool"><b>Make or Zapier</b><span>Connects all the tools above so one event triggers the next.</span></div>
+  </div>
+
+  <h2>Rollout</h2>
+  <p class="sub">Build in this order. Do not start a phase until the one before it works.</p>
+  <div class="phases">
+    <details open><summary>Phase 1: Week 1 to 2. Sign-up and payment</summary>
+      <ul><li>Create the sign-up form and student sheet.</li><li>Set up Razorpay payment links.</li><li>Automate the welcome message and receipt.</li><li>Test with 3 friendly families.</li></ul></details>
+    <details><summary>Phase 2: Week 3 to 4. Classes and content</summary>
+      <ul><li>Set a fixed timetable for each class.</li><li>Automate 24-hour and 1-hour reminders.</li><li>Create Drive folders per class and subject; send links after each class.</li></ul></details>
+    <details><summary>Phase 3: Month 2. Support and practice</summary>
+      <ul><li>Add a doubt form and a sheet that sorts questions by subject.</li><li>Send a weekly quiz and save scores automatically.</li></ul></details>
+    <details><summary>Phase 4: Month 3. Reports and renewals</summary>
+      <ul><li>Generate the monthly parent summary.</li><li>Start the 7-day, 2-day and due-date fee reminders.</li><li>Build one dashboard sheet: active students, unpaid fees, attendance.</li></ul></details>
+  </div>
+
+  <p class="note">Keep student data safe: collect only what you need, share sheets only with your team, and get parents' consent before messaging them on WhatsApp.</p>
+</main>
+</body>
+</html>
