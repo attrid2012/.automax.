@@ -155,4 +155,13 @@ const T=[['Students',vStudents],['Class reminders',vRem],['Fees',vFees],['Parent
 let tab=0;
 function render(){
   const L=S.students,od=L.filter(s=>days(s.due)<0),soon=L.filter(s=>{const d=days(s.due);return d>=0&&d<=7});
-  const
+  const stats=$('#stats');stats.textContent='';
+  [[L.length,'students'],[od.length,'overdue'],[soon.length,'due this week'],[inr([...od,...soon].reduce((a,s)=>a+s.fee,0)),'to collect']].forEach(x=>stats.append(h('div',{class:'stat'},h('b',null,String(x[0])),h('small',null,x[1]))));
+  const nav=$('#tabs');nav.textContent='';
+  T.forEach((t,i)=>nav.append(h('button',{type:'button','aria-pressed':String(i===tab),on:{click:()=>{tab=i;render()}}},t[0])));
+  const m=$('#main');m.textContent='';T[tab][1](m);
+}
+render();
+</script>
+</body>
+</html>
